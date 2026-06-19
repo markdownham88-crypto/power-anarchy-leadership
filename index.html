@@ -6,1129 +6,633 @@
 <title>The Sovereign Servant — Power, Pretence, and the Architecture of Obedience</title>
 <meta name="description" content="A critical study of servant leadership, power, bureaucracy, and anarchist alternatives — integrating Greenleaf, Graeber, Foucault, Bourdieu, Chia, Tsoukas, and the process-philosophical tradition.">
 <style>
-  /* ============================================================
-     TOKEN SYSTEM
-     Palette: deep Prussian ground / bone ivory / oxidised copper accent / 
-     electric amber signal / muted slate secondary
-     Typography: Cormorant Garamond display / Source Serif Pro body / 
-     IBM Plex Mono utility
-  ============================================================ */
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=IBM+Plex+Mono:wght@300;400&display=swap');
-
-  :root {
-    --prussian:    #0d1b2a;
-    --prussian-mid:#162436;
-    --prussian-lit:#1e3148;
-    --ivory:       #f0ead8;
-    --ivory-dim:   #ddd5bf;
-    --copper:      #b87333;
-    --copper-lit:  #d4914a;
-    --amber:       #e8a020;
-    --amber-dim:   #c4881a;
-    --slate:       #6e8fa3;
-    --slate-dim:   #4a6578;
-    --mist:        #a8bdc9;
-    --ghost:       rgba(240,234,216,0.08);
-    --ghost-mid:   rgba(240,234,216,0.14);
-    --ghost-hi:    rgba(240,234,216,0.22);
-    --copper-glow: rgba(184,115,51,0.15);
-    --amber-glow:  rgba(232,160,32,0.12);
-
-    --ff-display: 'Cormorant Garamond', 'Georgia', serif;
-    --ff-body:    'Source Serif 4', 'Georgia', serif;
-    --ff-mono:    'IBM Plex Mono', 'Courier New', monospace;
-
-    --fs-giant:   clamp(3.2rem, 8vw, 7rem);
-    --fs-hero:    clamp(2.2rem, 5vw, 4.2rem);
-    --fs-h1:      clamp(1.9rem, 3.5vw, 3rem);
-    --fs-h2:      clamp(1.5rem, 2.8vw, 2.2rem);
-    --fs-h3:      clamp(1.2rem, 2vw, 1.65rem);
-    --fs-h4:      clamp(1.05rem, 1.6vw, 1.3rem);
-    --fs-body:    clamp(1rem, 1.4vw, 1.15rem);
-    --fs-small:   0.875rem;
-    --fs-micro:   0.75rem;
-
-    --lh-display: 1.05;
-    --lh-heading: 1.2;
-    --lh-body:    1.78;
-    --lh-loose:   1.95;
-
-    --max-prose:  72ch;
-    --max-wide:   90ch;
-
-    --space-xs:   0.4rem;
-    --space-sm:   0.8rem;
-    --space-md:   1.6rem;
-    --space-lg:   3rem;
-    --space-xl:   5rem;
-    --space-2xl:  8rem;
-    --space-3xl:  13rem;
-
-    --border-hair:  1px solid rgba(240,234,216,0.15);
-    --border-light: 1px solid rgba(240,234,216,0.28);
-    --border-copper: 1px solid var(--copper);
-    --radius-sm: 2px;
-    --radius-md: 4px;
-
-    --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html {
-    scroll-behavior: smooth;
-    font-size: 17px;
-    background: var(--prussian);
-    color: var(--ivory);
-  }
-
-  body {
-    font-family: var(--ff-body);
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
-    background: var(--prussian);
-    color: var(--ivory);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* ============================================================
-     SCROLLBAR
-  ============================================================ */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--prussian-mid); }
-  ::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 3px; }
-
-  /* ============================================================
-     NAVIGATION — FIXED SIDEBAR
-  ============================================================ */
-  #nav-toggle {
-    display: none;
-    position: fixed;
-    top: var(--space-md);
-    left: var(--space-md);
-    z-index: 200;
-    background: var(--prussian-mid);
-    border: var(--border-copper);
-    color: var(--copper);
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.5rem 0.8rem;
-    cursor: pointer;
-    transition: var(--transition);
-  }
-
-  #sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 280px;
-    height: 100vh;
-    background: var(--prussian-mid);
-    border-right: var(--border-hair);
-    overflow-y: auto;
-    overflow-x: hidden;
-    z-index: 100;
-    padding: var(--space-lg) var(--space-md) var(--space-xl);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    transition: transform var(--transition);
-  }
-
-  .sidebar-title {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--copper);
-    padding-bottom: var(--space-sm);
-    border-bottom: var(--border-copper);
-    margin-bottom: var(--space-xs);
-  }
-
-  .nav-book {
-    margin-bottom: var(--space-sm);
-  }
-
-  .nav-book-label {
-    font-family: var(--ff-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--slate);
-    display: block;
-    margin-bottom: 0.3rem;
-    padding-left: 0.2rem;
-  }
-
-  .nav-book a {
-    display: block;
-    font-family: var(--ff-display);
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--ivory-dim);
-    text-decoration: none;
-    padding: 0.3rem 0.5rem;
-    border-left: 2px solid transparent;
-    transition: var(--transition);
-    line-height: 1.35;
-  }
-
-  .nav-book a:hover,
-  .nav-book a.active {
-    color: var(--amber);
-    border-left-color: var(--amber);
-    background: var(--ghost);
-  }
-
-  .nav-section-list {
-    list-style: none;
-    padding-left: 0.8rem;
-    margin-top: 0.2rem;
-  }
-
-  .nav-section-list li a {
-    font-family: var(--ff-body);
-    font-size: 0.78rem;
-    font-weight: 400;
-    color: var(--slate);
-    text-decoration: none;
-    display: block;
-    padding: 0.2rem 0.3rem;
-    line-height: 1.4;
-    transition: var(--transition);
-    border-left: 1px solid transparent;
-  }
-
-  .nav-section-list li a:hover {
-    color: var(--ivory-dim);
-    border-left-color: var(--copper);
-  }
-
-  /* search */
-  #search-box {
-    background: var(--ghost);
-    border: var(--border-hair);
-    border-radius: var(--radius-sm);
-    padding: 0.5rem 0.7rem;
-    color: var(--ivory);
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    width: 100%;
-    outline: none;
-    transition: var(--transition);
-  }
-  #search-box::placeholder { color: var(--slate-dim); }
-  #search-box:focus { border-color: var(--copper); background: var(--ghost-mid); }
-
-  #search-results {
-    font-family: var(--ff-body);
-    font-size: 0.8rem;
-    color: var(--slate);
-    min-height: 1.5rem;
-  }
-
-  #search-results mark {
-    background: var(--amber-glow);
-    color: var(--amber);
-    border-radius: 2px;
-    padding: 0 2px;
-  }
-
-  .search-hit {
-    padding: 0.4rem 0.5rem;
-    border-bottom: var(--border-hair);
-    cursor: pointer;
-    transition: var(--transition);
-  }
-  .search-hit:hover { background: var(--ghost); color: var(--ivory-dim); }
-
-  /* ============================================================
-     MAIN CONTENT AREA
-  ============================================================ */
-  #main {
-    margin-left: 280px;
-    padding: 0;
-  }
-
-  /* ============================================================
-     COVER
-  ============================================================ */
-  #cover {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: var(--space-3xl) var(--space-2xl) var(--space-2xl);
-    position: relative;
-    overflow: hidden;
-    border-bottom: var(--border-hair);
-  }
-
-  #cover::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(184,115,51,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 80% at 80% 30%, rgba(14,37,65,0.6) 0%, transparent 60%);
-    pointer-events: none;
-  }
-
-  /* signature element: vertical rule with Roman numeral — unique marker */
-  .cover-rule {
-    position: absolute;
-    left: var(--space-lg);
-    top: 50%;
-    transform: translateY(-50%);
-    width: 2px;
-    height: 40vh;
-    background: linear-gradient(to bottom, transparent, var(--copper) 30%, var(--amber) 60%, transparent);
-    opacity: 0.7;
-  }
-
-  .cover-eyebrow {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--copper);
-    margin-bottom: var(--space-md);
-    position: relative;
-  }
-
-  .cover-title {
-    font-family: var(--ff-display);
-    font-size: var(--fs-giant);
-    font-weight: 300;
-    line-height: var(--lh-display);
-    color: var(--ivory);
-    margin-bottom: var(--space-md);
-    position: relative;
-    letter-spacing: -0.02em;
-  }
-
-  .cover-title em {
-    font-style: italic;
-    color: var(--copper-lit);
-  }
-
-  .cover-subtitle {
-    font-family: var(--ff-display);
-    font-size: clamp(1.1rem, 2.2vw, 1.7rem);
-    font-weight: 400;
-    font-style: italic;
-    color: var(--ivory-dim);
-    max-width: 60ch;
-    line-height: 1.45;
-    margin-bottom: var(--space-xl);
-    position: relative;
-  }
-
-  .cover-meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    position: relative;
-  }
-
-  .cover-meta-line {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.12em;
-    color: var(--slate);
-  }
-
-  .cover-meta-line strong {
-    color: var(--ivory-dim);
-    font-weight: 400;
-  }
-
-  .cover-toc-prompt {
-    margin-top: var(--space-xl);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.15em;
-    color: var(--copper);
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: var(--transition);
-    position: relative;
-  }
-
-  .cover-toc-prompt::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    max-width: 80px;
-    background: var(--copper);
-    opacity: 0.5;
-  }
-
-  .cover-toc-prompt:hover { color: var(--amber); }
-
-  /* abstract block */
-  .cover-abstract {
-    margin-top: var(--space-xl);
-    padding: var(--space-lg);
-    border-left: 3px solid var(--copper);
-    background: var(--ghost);
-    max-width: 68ch;
-    position: relative;
-  }
-
-  .cover-abstract p {
-    font-family: var(--ff-body);
-    font-size: var(--fs-small);
-    font-style: italic;
-    line-height: var(--lh-loose);
-    color: var(--ivory-dim);
-  }
-
-  .cover-abstract::before {
-    content: 'Abstract';
-    display: block;
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--copper);
-    margin-bottom: var(--space-sm);
-  }
-
-  /* ============================================================
-     READER'S MAP
-  ============================================================ */
-  #readers-map {
-    padding: var(--space-2xl) var(--space-2xl);
-    border-bottom: var(--border-hair);
-    background: var(--prussian-mid);
-  }
-
-  .map-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-md);
-    margin-top: var(--space-lg);
-  }
-
-  .map-card {
-    padding: var(--space-md);
-    border: var(--border-hair);
-    border-radius: var(--radius-md);
-    background: var(--ghost);
-    transition: var(--transition);
-    cursor: pointer;
-    text-decoration: none;
-    display: block;
-  }
-
-  .map-card:hover {
-    border-color: var(--copper);
-    background: var(--ghost-mid);
-    transform: translateY(-2px);
-  }
-
-  .map-card-num {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    color: var(--copper);
-    letter-spacing: 0.2em;
-    margin-bottom: var(--space-xs);
-  }
-
-  .map-card-title {
-    font-family: var(--ff-display);
-    font-size: var(--fs-h4);
-    font-weight: 600;
-    color: var(--ivory);
-    line-height: 1.3;
-    margin-bottom: var(--space-xs);
-  }
-
-  .map-card-desc {
-    font-size: var(--fs-small);
-    color: var(--slate);
-    line-height: 1.55;
-  }
-
-  /* ============================================================
-     BOOK HEADER
-  ============================================================ */
-  .book-header {
-    padding: var(--space-2xl) var(--space-2xl) var(--space-lg);
-    border-bottom: var(--border-hair);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .book-header::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: linear-gradient(to bottom, var(--copper), var(--amber-dim));
-  }
-
-  .book-tag {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--copper);
-    margin-bottom: var(--space-sm);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-
-  .book-tag::after {
-    content: '';
-    flex: 0 0 40px;
-    height: 1px;
-    background: var(--copper);
-    opacity: 0.5;
-  }
-
-  .book-title {
-    font-family: var(--ff-display);
-    font-size: var(--fs-h1);
-    font-weight: 300;
-    color: var(--ivory);
-    line-height: var(--lh-heading);
-    letter-spacing: -0.01em;
-    max-width: var(--max-wide);
-  }
-
-  .book-title em {
-    font-style: italic;
-    color: var(--copper-lit);
-  }
-
-  .book-epigraph {
-    margin-top: var(--space-lg);
-    padding-left: var(--space-lg);
-    border-left: 2px solid var(--slate-dim);
-    max-width: 55ch;
-  }
-
-  .book-epigraph p {
-    font-family: var(--ff-display);
-    font-size: 1.1rem;
-    font-style: italic;
-    color: var(--ivory-dim);
-    line-height: 1.6;
-  }
-
-  .book-epigraph cite {
-    display: block;
-    margin-top: var(--space-sm);
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.12em;
-    color: var(--slate);
-    font-style: normal;
-  }
-
-  /* ============================================================
-     PROSE SECTIONS
-  ============================================================ */
-  .section {
-    padding: var(--space-xl) var(--space-2xl);
-    border-bottom: var(--border-hair);
-    max-width: 1100px;
-  }
-
-  .section:last-child { border-bottom: none; }
-
-  .section-eyebrow {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--slate);
-    margin-bottom: var(--space-md);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-
-  .section-eyebrow::before {
-    content: '';
-    flex: 0 0 20px;
-    height: 1px;
-    background: var(--slate-dim);
-  }
-
-  h2.section-title {
-    font-family: var(--ff-display);
-    font-size: var(--fs-h2);
-    font-weight: 500;
-    color: var(--ivory);
-    line-height: var(--lh-heading);
-    max-width: var(--max-wide);
-    margin-bottom: var(--space-lg);
-    letter-spacing: -0.01em;
-  }
-
-  h2.section-title em { color: var(--copper-lit); font-style: italic; }
-
-  h3.sub-title {
-    font-family: var(--ff-display);
-    font-size: var(--fs-h3);
-    font-weight: 600;
-    color: var(--ivory);
-    line-height: var(--lh-heading);
-    margin-top: var(--space-xl);
-    margin-bottom: var(--space-md);
-    max-width: var(--max-wide);
-  }
-
-  h3.sub-title em { color: var(--copper-lit); font-style: italic; }
-
-  h4.sub-sub-title {
-    font-family: var(--ff-display);
-    font-size: var(--fs-h4);
-    font-weight: 600;
-    color: var(--ivory-dim);
-    margin-top: var(--space-lg);
-    margin-bottom: var(--space-sm);
-    max-width: var(--max-wide);
-    letter-spacing: 0.02em;
-  }
-
-  .prose {
-    max-width: var(--max-prose);
-  }
-
-  .prose p {
-    margin-bottom: var(--space-md);
-    color: var(--ivory-dim);
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
-    hyphens: auto;
-  }
-
-  .prose p:last-child { margin-bottom: 0; }
-
-  .prose strong {
-    color: var(--ivory);
-    font-weight: 600;
-  }
-
-  .prose em {
-    font-style: italic;
-    color: var(--ivory);
-  }
-
-  /* aphorism / caps fragments — your register */
-  .aphorism {
-    font-family: var(--ff-display);
-    font-size: clamp(1.05rem, 1.8vw, 1.4rem);
-    font-weight: 600;
-    font-style: italic;
-    color: var(--ivory);
-    letter-spacing: 0.01em;
-    line-height: 1.4;
-    margin: var(--space-xl) 0;
-    padding-left: var(--space-lg);
-    border-left: 3px solid var(--amber);
-    max-width: 60ch;
-  }
-
-  .caps-fragment {
-    font-family: var(--ff-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--amber);
-    display: block;
-    margin: var(--space-lg) 0;
-    max-width: var(--max-prose);
-  }
-
-  /* blockquotes */
-  blockquote {
-    margin: var(--space-xl) 0;
-    padding: var(--space-md) var(--space-lg);
-    border-left: 2px solid var(--copper);
-    background: var(--ghost);
-    max-width: var(--max-prose);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
-
-  blockquote p {
-    font-family: var(--ff-display);
-    font-size: 1.05rem;
-    font-style: italic;
-    color: var(--ivory-dim);
-    line-height: 1.7;
-    margin-bottom: var(--space-sm) !important;
-  }
-
-  blockquote p:last-child { margin-bottom: 0 !important; }
-
-  blockquote cite {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.1em;
-    color: var(--slate);
-    font-style: normal;
-    display: block;
-    margin-top: var(--space-sm);
-  }
-
-  /* definition boxes */
-  .defbox {
-    margin: var(--space-xl) 0;
-    padding: var(--space-md) var(--space-lg);
-    border: var(--border-light);
-    border-radius: var(--radius-md);
-    background: var(--ghost);
-    max-width: var(--max-prose);
-    position: relative;
-  }
-
-  .defbox::before {
-    content: attr(data-label);
-    position: absolute;
-    top: -0.6rem;
-    left: var(--space-md);
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--copper);
-    background: var(--prussian);
-    padding: 0 0.5rem;
-  }
-
-  .defbox p {
-    font-size: var(--fs-small);
-    color: var(--ivory-dim);
-    line-height: 1.65;
-    margin-bottom: var(--space-sm);
-  }
-
-  .defbox p:last-child { margin-bottom: 0; }
-
-  .defbox strong { color: var(--ivory); }
-
-  /* footnotes inline */
-  .fn-ref {
-    font-family: var(--ff-mono);
-    font-size: 0.65rem;
-    vertical-align: super;
-    color: var(--copper);
-    cursor: pointer;
-    text-decoration: none;
-    transition: var(--transition);
-    padding: 0 1px;
-  }
-  .fn-ref:hover { color: var(--amber); }
-
-  /* divider */
-  .section-break {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    margin: var(--space-xl) 0;
-    max-width: var(--max-prose);
-  }
-
-  .section-break::before,
-  .section-break::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border-hair);
-    background: linear-gradient(to right, transparent, rgba(240,234,216,0.15));
-  }
-
-  .section-break::before { background: linear-gradient(to left, transparent, rgba(240,234,216,0.15)); }
-
-  .section-break span {
-    font-family: var(--ff-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.3em;
-    color: var(--slate-dim);
-    text-transform: uppercase;
-  }
-
-  /* interlude panels */
-  .interlude {
-    margin: var(--space-xl) 0;
-    padding: var(--space-lg) var(--space-xl);
-    background: var(--prussian-lit);
-    border-top: var(--border-copper);
-    border-bottom: var(--border-copper);
-    max-width: var(--max-prose);
-  }
-
-  .interlude-label {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--copper);
-    margin-bottom: var(--space-md);
-  }
-
-  .interlude p {
-    font-family: var(--ff-display);
-    font-size: 1.05rem;
-    font-style: italic;
-    color: var(--ivory-dim);
-    line-height: 1.75;
-    margin-bottom: var(--space-sm);
-  }
-
-  /* thesis table */
-  .thesis-table {
-    width: 100%;
-    max-width: var(--max-prose);
-    border-collapse: collapse;
-    margin: var(--space-xl) 0;
-    font-size: var(--fs-small);
-  }
-
-  .thesis-table thead tr {
-    border-bottom: 1px solid var(--copper);
-  }
-
-  .thesis-table th {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--copper);
-    text-align: left;
-    padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
-  }
-
-  .thesis-table td {
-    font-family: var(--ff-body);
-    color: var(--ivory-dim);
-    padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
-    border-bottom: var(--border-hair);
-    vertical-align: top;
-    line-height: 1.55;
-  }
-
-  .thesis-table tr:hover td { background: var(--ghost); }
-
-  /* footnotes section */
-  #footnotes {
-    padding: var(--space-xl) var(--space-2xl);
-    background: var(--prussian-mid);
-    border-top: var(--border-hair);
-  }
-
-  .fn-block {
-    display: flex;
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
-    max-width: var(--max-prose);
-  }
-
-  .fn-num {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-micro);
-    color: var(--copper);
-    flex: 0 0 2.5rem;
-    padding-top: 0.2rem;
-    text-align: right;
-  }
-
-  .fn-text {
-    font-size: 0.85rem;
-    color: var(--slate);
-    line-height: 1.6;
-  }
-
-  .fn-text em { font-style: italic; }
-
-  /* bibliography */
-  #bibliography {
-    padding: var(--space-xl) var(--space-2xl);
-    background: var(--prussian);
-    border-top: var(--border-hair);
-  }
-
-  .bib-entry {
-    font-size: 0.87rem;
-    color: var(--slate);
-    line-height: 1.65;
-    max-width: var(--max-prose);
-    padding-left: 2em;
-    text-indent: -2em;
-    margin-bottom: var(--space-sm);
-  }
-
-  .bib-entry em { font-style: italic; color: var(--ivory-dim); }
-
-  /* ============================================================
-     PROGRESS BAR
-  ============================================================ */
-  #progress-bar {
-    position: fixed;
-    top: 0;
-    left: 280px;
-    right: 0;
-    height: 2px;
-    background: var(--prussian-mid);
-    z-index: 50;
-  }
-
-  #progress-fill {
-    height: 100%;
-    background: linear-gradient(to right, var(--copper), var(--amber));
-    width: 0%;
-    transition: width 100ms linear;
-  }
-
-  /* ============================================================
-     BACK TO TOP
-  ============================================================ */
-  #back-top {
-    position: fixed;
-    bottom: var(--space-lg);
-    right: var(--space-lg);
-    width: 44px;
-    height: 44px;
-    background: var(--prussian-mid);
-    border: var(--border-copper);
-    color: var(--copper);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: var(--transition);
-    z-index: 50;
-    font-size: 1.1rem;
-    text-decoration: none;
-  }
-
-  #back-top.visible {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  #back-top:hover { background: var(--copper-glow); border-color: var(--amber); color: var(--amber); }
-
-  /* ============================================================
-     RESPONSIVE
-  ============================================================ */
-  @media (max-width: 900px) {
-    #sidebar {
-      transform: translateX(-100%);
-    }
-    #sidebar.open {
-      transform: translateX(0);
-    }
-    #nav-toggle { display: flex; }
-    #main { margin-left: 0; }
-    #progress-bar { left: 0; }
-    .cover-rule { display: none; }
-
-    .book-header,
-    .section,
-    #readers-map,
-    #footnotes,
-    #bibliography,
-    #cover {
-      padding-left: var(--space-lg);
-      padding-right: var(--space-lg);
-    }
-
-    #cover { padding-top: var(--space-3xl); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* ============================================================
-     SEARCH HIGHLIGHT
-  ============================================================ */
-  .search-highlight {
-    background: rgba(232,160,32,0.25);
-    border-bottom: 1px solid var(--amber);
-    border-radius: 2px;
-  }
-
+/* ════════════════════════════════════════════════════════════════
+   THE SOVEREIGN SERVANT · Design System v6 — "DEEP NAVY EDITION"
+   ----------------------------------------------------------------
+   A rich scholarly digital edition. Deep navy ground, electric-blue
+   primary, warm gold apparatus, teal as a sparing third voice.
+   Persistent chapter side-rail · grid contents · atmospheric depth.
+   Type: Cormorant Garamond (display) · Spectral (body) ·
+         IBM Plex Mono (apparatus)
+   ════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+:root {
+  /* NAVY (dark, default) */
+  --abyss:    #070d18;
+  --navy:     #0a1322;
+  --navy-2:   #0f1b2e;
+  --navy-3:   #16263e;
+  --navy-4:   #1f3552;
+  --hair:     rgba(201,162,75,0.14);   /* gold-tinted hairlines */
+  --hair-c:   rgba(180,205,235,0.10);  /* cool hairline */
+  --hair-2:   rgba(201,162,75,0.26);
+  --hair-3:   rgba(201,162,75,0.42);
+
+  --ivory:    #ece6d5;
+  --ivory-2:  #c4bda8;
+  --ivory-3:  #8f8975;
+  --ivory-4:  #5e5a4b;
+
+  --blue:       #5b9be8;
+  --blue-lit:   #84b6f2;
+  --blue-bright:#aacdf9;
+  --blue-deep:  #2c5891;
+  --blue-glow:  rgba(91,155,232,0.18);
+
+  --gold:       #c9a24b;
+  --gold-lit:   #ddb86a;
+  --gold-bright:#ecd194;
+  --gold-deep:  #7d6328;
+  --gold-glow:  rgba(201,162,75,0.16);
+
+  --teal:       #41a596;
+  --teal-lit:   #5ec3b3;
+  --teal-deep:  #2a6c62;
+
+  --ff-display:'Cormorant Garamond', Georgia, serif;
+  --ff-body:   'Spectral', Georgia, serif;
+  --ff-mono:   'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+
+  --fs-colossal: clamp(3.6rem, 11vw, 9.5rem);
+  --fs-giant:    clamp(3rem, 8vw, 7rem);
+  --fs-h1:       clamp(2.2rem, 4.2vw, 4rem);
+  --fs-h2:       clamp(1.7rem, 3vw, 2.7rem);
+  --fs-h3:       clamp(1.3rem, 2vw, 1.75rem);
+  --fs-h4:       clamp(1.1rem, 1.5vw, 1.32rem);
+  --fs-body:     clamp(1.04rem, 1.4vw, 1.18rem);
+  --fs-small:    0.9rem;
+  --fs-micro:    0.73rem;
+  --fs-nano:     0.64rem;
+
+  --lh-display: 1.02;
+  --lh-heading: 1.1;
+  --lh-body:    1.8;
+
+  --measure:      39rem;
+  --measure-wide: 53rem;
+
+  --rail-w: 280px;
+
+  --space-xs:0.5rem; --space-sm:0.9rem; --space-md:1.7rem; --space-lg:3.2rem;
+  --space-xl:5.5rem; --space-2xl:9rem; --space-3xl:13rem;
+  --sp-2xs:0.3rem; --sp-xs:0.5rem; --sp-sm:0.9rem; --sp-md:1.7rem;
+  --sp-lg:3.2rem; --sp-xl:5.5rem; --sp-2xl:9rem; --sp-3xl:13rem;
+
+  /* legacy aliases */
+  --azure:var(--blue); --azure-lit:var(--blue-lit); --azure-bright:var(--blue-bright); --azure-deep:var(--blue-deep); --azure-glow:var(--blue-glow);
+  --oxblood:var(--blue); --oxblood-lit:var(--blue-lit); --oxblood-deep:var(--blue-deep); --oxblood-glow:var(--blue-glow);
+  --brass:var(--gold); --brass-lit:var(--gold-lit); --brass-deep:var(--gold-deep); --brass-glow:var(--gold-glow);
+  --verd:var(--teal); --verd-lit:var(--teal-lit); --verd-deep:var(--teal-deep); --verd-glow:rgba(65,165,150,0.14);
+  --stone:var(--gold); --stone-lit:var(--gold-lit); --stone-deep:var(--gold-deep);
+  --leaf:var(--gold); --cream:var(--ivory); --cream-2:var(--ivory-2); --cream-3:var(--ivory-3); --cream-4:var(--ivory-4);
+  --bone:var(--ivory); --bone-2:var(--ivory-2); --bone-3:var(--ivory-3); --bone-4:var(--ivory-4);
+  --prussian:var(--navy); --prussian-mid:var(--navy-2); --prussian-lit:var(--navy-3);
+  --ivory-dim:var(--ivory-2); --slate:var(--ivory-3); --slate-dim:var(--ivory-4);
+  --copper:var(--gold); --copper-lit:var(--gold-lit); --amber:var(--gold);
+  --void:var(--abyss); --ink:var(--abyss); --ground:var(--navy); --surface:var(--navy-2); --surface-2:var(--navy-3); --surface-3:var(--navy-4);
+  --klein:#14245a; --klein-2:#0c1838;
+  --border-hair:1px solid var(--hair); --max-prose:var(--measure); --max-wide:var(--measure-wide);
+
+  --radius:3px; --radius-lg:12px;
+  --ease:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(0,0,.2,1);
+  --t1:140ms; --t2:240ms; --t3:440ms;
+  --masthead-h:0px;
+  --focus:0 0 0 2px var(--navy),0 0 0 4px var(--gold);
+}
+
+/* LEDGER (paper) */
+:root[data-theme="paper"] {
+  --abyss:  #e0dccb;
+  --navy:   #eae5d3;
+  --navy-2: #f1ecdb;
+  --navy-3: #f6f1e3;
+  --navy-4: #faf6ea;
+  --hair:   rgba(125,99,40,0.22);
+  --hair-c: rgba(30,40,60,0.12);
+  --hair-2: rgba(125,99,40,0.34);
+  --hair-3: rgba(125,99,40,0.5);
+
+  --ivory:   #1a2032;
+  --ivory-2: #3a4256;
+  --ivory-3: #646b7e;
+  --ivory-4: #8b8f9d;
+
+  --blue:       #2f5aa0;
+  --blue-lit:   #3d6fbe;
+  --blue-bright:#244879;
+  --blue-deep:  #a0b6d8;
+  --blue-glow:  rgba(47,90,160,0.12);
+
+  --gold:       #8a6c22;
+  --gold-lit:   #a5832f;
+  --gold-bright:#735a1c;
+  --gold-deep:  #d3c198;
+  --gold-glow:  rgba(138,108,34,0.12);
+
+  --teal:       #2c7d70;
+  --teal-lit:   #389485;
+  --teal-deep:  #aacabf;
+
+  --focus:0 0 0 2px var(--navy),0 0 0 4px var(--gold);
+}
+
+/* ── RESET / BASE ────────────────────────────────────────────── */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { font-size:17px; background:var(--abyss); color:var(--ivory); -webkit-text-size-adjust:100%; scroll-behavior:auto; height:100%; }
+[id] { scroll-margin-top:1.8rem; }
+body {
+  font-family:var(--ff-body); font-size:var(--fs-body); line-height:var(--lh-body);
+  background:var(--abyss); color:var(--ivory-2); height:100vh; overflow:hidden;
+  display:grid; grid-template-columns:var(--rail-w, 280px) minmax(0,1fr); grid-template-rows:100vh;
+  transition:background var(--t2) var(--ease), color var(--t2) var(--ease);
+}
+::selection { background:var(--blue); color:#fff; }
+:focus-visible { outline:none; box-shadow:var(--focus); border-radius:2px; }
+::-webkit-scrollbar{ width:7px; height:7px; }
+::-webkit-scrollbar-track{ background:var(--navy); }
+::-webkit-scrollbar-thumb{ background:var(--navy-4); border-radius:4px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--gold-deep); }
+
+/* ════════════════════════════════════════════════════════════════
+   SIDE-RAIL (persistent chapter navigation)
+   ════════════════════════════════════════════════════════════════ */
+#rail {
+  position:relative; grid-column:1; grid-row:1; height:100vh; min-height:0; z-index:200;
+  background:linear-gradient(180deg, var(--navy) 0%, var(--abyss) 100%);
+  border-right:1px solid var(--hair); display:flex; flex-direction:column; overflow:hidden;
+  transition:transform var(--t3) var(--ease-out);
+}
+.rail-head { padding:var(--sp-lg) var(--sp-md) var(--sp-md); border-bottom:1px solid var(--hair); }
+.rail-mark { background:none; border:none; text-align:left; cursor:pointer; padding:0; display:block; }
+.rail-mark .rk { font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.3em; text-transform:uppercase; color:var(--gold-lit); display:block; margin-bottom:.5rem; }
+.rail-mark .rt { font-family:var(--ff-display); font-size:1.55rem; font-weight:500; line-height:1.05; color:var(--ivory); letter-spacing:.01em; }
+.rail-mark .rt em { font-style:italic; color:var(--blue-lit); }
+.rail-search {
+  margin-top:var(--sp-md); display:flex; align-items:center; gap:.5rem;
+  border:1px solid var(--hair-c); border-radius:var(--radius); padding:.5rem .7rem;
+  cursor:pointer; transition:border-color var(--t1) var(--ease), background var(--t1) var(--ease);
+}
+.rail-search:hover { border-color:var(--hair-2); background:var(--navy-2); }
+.rail-search .rs-ico { color:var(--gold); font-size:.95rem; }
+.rail-search .rs-txt { font-family:var(--ff-mono); font-size:var(--fs-micro); color:var(--ivory-3); letter-spacing:.04em; flex:1; }
+.rail-search kbd { font-family:var(--ff-mono); font-size:.6rem; background:var(--navy-3); border:1px solid var(--hair-c); border-radius:2px; padding:.06rem .32rem; color:var(--ivory-3); }
+.rail-scroll { overflow-y:auto; flex:1; padding:var(--sp-md) var(--sp-md) var(--sp-xl); }
+.rail-scroll::-webkit-scrollbar{ width:4px; }
+
+.rail-book { margin-bottom:var(--sp-md); }
+.rail-book > a {
+  display:block; position:relative; text-decoration:none; padding:.32rem 0 .32rem 2.9rem;
+  font-family:var(--ff-display); font-size:1.16rem; font-weight:600; color:var(--ivory);
+  line-height:1.22; transition:color var(--t1) var(--ease);
+}
+.rail-book > a:hover { color:var(--gold-lit); }
+.rail-book > a .bn { position:absolute; left:0; top:.5rem; font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.08em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+.rail-book > a em { font-style:italic; color:var(--blue-lit); font-weight:500; }
+.rail-list { list-style:none; margin:.2rem 0 0 2.9rem; padding:0; border-left:1px solid var(--hair-c); }
+.rail-list li a {
+  display:block; font-family:var(--ff-body); font-size:.82rem; color:var(--ivory-3);
+  text-decoration:none; padding:.24rem 0 .24rem .85rem; margin-left:-1px;
+  border-left:1px solid transparent; line-height:1.4;
+  transition:color var(--t1) var(--ease), border-color var(--t1) var(--ease);
+}
+.rail-list li a:hover { color:var(--ivory-2); border-left-color:var(--gold); }
+.rail-list li a.active { color:var(--gold-lit); border-left-color:var(--gold); }
+.rail-meta { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:var(--sp-md); padding-top:var(--sp-md); border-top:1px solid var(--hair); }
+.rail-meta a { font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.1em; text-transform:uppercase; color:var(--ivory-3); text-decoration:none; border:1px solid var(--hair-c); border-radius:var(--radius); padding:.36rem .54rem; transition:var(--t1); }
+.rail-meta a:hover { color:var(--ivory); border-color:var(--gold); }
+
+/* rail progress wire */
+.rail-prog { height:2px; background:var(--navy-3); position:relative; }
+.rail-prog i { position:absolute; left:0; top:0; bottom:0; width:0%; background:linear-gradient(90deg,var(--gold),var(--blue)); transition:width 80ms linear; }
+
+/* mobile rail toggle */
+#rail-toggle {
+  display:none; position:fixed; top:1rem; left:1rem; z-index:260;
+  background:var(--navy-2); border:1px solid var(--hair-2); color:var(--gold);
+  font-family:var(--ff-mono); font-size:var(--fs-micro); letter-spacing:.1em; text-transform:uppercase;
+  padding:.5rem .7rem; border-radius:var(--radius); cursor:pointer; align-items:center; gap:.4rem;
+}
+#scrim { position:fixed; inset:0; z-index:190; background:rgba(4,7,14,.7); opacity:0; pointer-events:none; transition:opacity var(--t2) var(--ease); }
+#scrim.show { opacity:1; pointer-events:auto; }
+
+/* theme toggle (floating, bottom-left) */
+#theme-btn {
+  position:fixed; bottom:var(--sp-md); left:var(--sp-md); z-index:210;
+  width:40px; height:40px; border-radius:50%; background:var(--navy-2);
+  border:1px solid var(--hair-2); color:var(--gold-lit); cursor:pointer;
+  display:flex; align-items:center; justify-content:center; transition:var(--t1);
+}
+#theme-btn:hover { border-color:var(--gold); color:var(--gold-bright); }
+.mh-icon { width:16px; height:16px; }
+
+/* ════════════════════════════════════════════════════════════════
+   COMMAND PALETTE
+   ════════════════════════════════════════════════════════════════ */
+#palette { position:fixed; inset:0; z-index:500; display:none; align-items:flex-start; justify-content:center; padding-top:13vh; background:rgba(4,7,14,.66); backdrop-filter:blur(6px); }
+#palette.open { display:flex; }
+.pal-box { width:min(700px,92vw); background:var(--navy-2); border:1px solid var(--hair-2); border-radius:var(--radius-lg); box-shadow:0 50px 140px rgba(0,0,0,.65), 0 0 0 1px var(--gold-glow); overflow:hidden; display:flex; flex-direction:column; max-height:70vh; }
+.pal-input-row { display:flex; align-items:center; gap:.75rem; padding:var(--sp-sm) var(--sp-md); border-bottom:1px solid var(--hair); }
+.pal-input-row .pal-mag { color:var(--gold); font-size:1.05rem; flex-shrink:0; }
+#pal-input { flex:1; background:none; border:none; outline:none; box-shadow:none; font-family:var(--ff-display); font-size:1.3rem; color:var(--ivory); }
+#pal-input:focus-visible { box-shadow:none; }
+#pal-input::placeholder { color:var(--ivory-4); font-style:italic; }
+.pal-hint { font-family:var(--ff-mono); font-size:var(--fs-nano); color:var(--ivory-4); letter-spacing:.06em; }
+.pal-results { overflow-y:auto; padding:.45rem; }
+.pal-group-label { font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.2em; text-transform:uppercase; color:var(--gold); padding:.65rem .7rem .35rem; }
+.pal-item { display:flex; align-items:baseline; gap:.65rem; padding:.58rem .7rem; border-radius:var(--radius); cursor:pointer; scroll-margin:.5rem; }
+.pal-item .pal-kind { font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.1em; text-transform:uppercase; color:var(--ivory-4); flex-shrink:0; min-width:3.4rem; }
+.pal-item .pal-title { font-family:var(--ff-display); font-size:1.12rem; font-weight:500; color:var(--ivory-2); line-height:1.25; }
+.pal-item .pal-title em { font-style:italic; color:var(--blue-lit); }
+.pal-item .pal-snip { font-size:.82rem; color:var(--ivory-4); margin-top:2px; line-height:1.45; }
+.pal-item .pal-snip mark { background:var(--gold-glow); color:var(--gold-lit); border-radius:2px; padding:0 1px; }
+.pal-item .pal-count { margin-left:auto; font-family:var(--ff-mono); font-size:var(--fs-nano); color:var(--gold); flex-shrink:0; }
+.pal-item.sel, .pal-item:hover { background:var(--navy-4); }
+.pal-item.sel .pal-title { color:var(--ivory); }
+.pal-empty { padding:var(--sp-md); color:var(--ivory-4); font-size:.9rem; text-align:center; }
+
+#hit-cycler { position:fixed; bottom:var(--sp-lg); left:50%; transform:translateX(-50%) translateY(20px); z-index:320; opacity:0; pointer-events:none; display:flex; align-items:center; gap:.5rem; background:var(--navy-3); border:1px solid var(--hair-2); border-radius:100px; padding:.42rem .5rem .42rem .95rem; box-shadow:0 18px 50px rgba(0,0,0,.55); transition:opacity var(--t2) var(--ease), transform var(--t2) var(--ease); }
+#hit-cycler.show { opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0); }
+#hit-cycler .hc-label { font-family:var(--ff-mono); font-size:var(--fs-micro); color:var(--ivory-2); letter-spacing:.04em; }
+#hit-cycler .hc-label b { color:var(--gold-lit); font-weight:500; }
+#hit-cycler button { background:var(--navy-4); border:1px solid var(--hair-c); color:var(--ivory-2); width:26px; height:26px; border-radius:50%; cursor:pointer; font-size:.85rem; line-height:1; transition:var(--t1); }
+#hit-cycler button:hover { color:var(--ivory); border-color:var(--gold); }
+
+/* ════════════════════════════════════════════════════════════════
+   MAIN — offset by the rail
+   ════════════════════════════════════════════════════════════════ */
+#main { position:relative; z-index:2; grid-column:2; grid-row:1; min-width:0; min-height:0; height:100vh; overflow-y:auto; overflow-x:hidden; padding-top:0; background:var(--abyss); }
+
+/* ════════════════════════════════════════════════════════════════
+   COVER — atmospheric navy with gold rule & ghost sigil
+   ════════════════════════════════════════════════════════════════ */
+#cover {
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(3.5rem,9vw,9rem) clamp(1.8rem,7vw,7rem) clamp(3.5rem,7vw,6rem);
+  position:relative; overflow:hidden; border-bottom:1px solid var(--hair);
+  background:
+    radial-gradient(110% 80% at 12% 18%, rgba(91,155,232,0.10) 0%, transparent 55%),
+    radial-gradient(90% 90% at 92% 92%, rgba(201,162,75,0.08) 0%, transparent 55%),
+    linear-gradient(165deg, var(--navy) 0%, var(--abyss) 100%);
+}
+#cover::after {
+  content:'§'; position:absolute; right:-1vw; top:50%; transform:translateY(-50%);
+  font-family:var(--ff-display); font-weight:300; font-size:clamp(20rem,42vw,50rem);
+  line-height:1; color:var(--gold); opacity:.045; pointer-events:none; z-index:0;
+}
+.cover-spine { position:absolute; left:clamp(1.8rem,7vw,7rem); top:14%; bottom:14%; width:1px; background:linear-gradient(180deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent); opacity:.5; z-index:0; }
+.cover-kicker { font-family:var(--ff-mono); font-size:var(--fs-micro); letter-spacing:.3em; text-transform:uppercase; color:var(--gold-lit); margin-bottom:var(--sp-lg); position:relative; z-index:1; padding-left:var(--sp-md); }
+.cover-kicker::before { content:none; }
+.cover-title { font-family:var(--ff-display); font-weight:300; font-size:var(--fs-colossal); line-height:var(--lh-display); letter-spacing:-.01em; color:var(--ivory); position:relative; z-index:1; margin-bottom:var(--sp-md); padding-left:var(--sp-md); text-wrap:balance; }
+.cover-title em { font-style:italic; font-weight:400; color:var(--blue-lit); }
+.cover-subtitle { font-family:var(--ff-display); font-style:italic; font-weight:400; font-size:clamp(1.3rem,2.6vw,2.1rem); line-height:1.4; color:var(--ivory-2); max-width:38ch; margin-bottom:var(--sp-xl); position:relative; z-index:1; padding-left:var(--sp-md); }
+.cover-meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:var(--sp-md); max-width:62rem; position:relative; z-index:1; border-top:1px solid var(--hair); padding-top:var(--sp-md); margin-left:var(--sp-md); }
+.cover-meta-line { font-size:var(--fs-small); color:var(--ivory-3); line-height:1.55; }
+.cover-meta-line strong { display:block; color:var(--ivory); font-weight:500; margin-top:3px; }
+.cover-meta-line .ml-key { font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+.cover-abstract { max-width:var(--measure); margin-top:var(--sp-xl); position:relative; z-index:1; padding-left:var(--sp-md); border-left:1px solid var(--gold-deep); margin-left:var(--sp-md); }
+.cover-abstract p { font-size:1.08rem; color:var(--ivory-2); line-height:1.78; }
+.cover-cta { display:inline-flex; align-items:center; gap:.6rem; margin-top:var(--sp-xl); margin-left:var(--sp-md); font-family:var(--ff-mono); font-size:var(--fs-micro); letter-spacing:.16em; text-transform:uppercase; color:var(--ivory); text-decoration:none; border:1px solid var(--gold-deep); border-radius:var(--radius); padding:.7rem 1.15rem; position:relative; z-index:1; transition:var(--t1); }
+.cover-cta:hover { border-color:var(--gold); color:var(--gold-lit); gap:.95rem; }
+.cover-rule,.cover-eyebrow,.cover-toc-prompt { display:none; }
+
+/* ════════════════════════════════════════════════════════════════
+   READER'S MAP (grid contents)
+   ════════════════════════════════════════════════════════════════ */
+#readers-map { padding:var(--sp-2xl) clamp(1.8rem,7vw,7rem); border-bottom:1px solid var(--hair); background:var(--navy); max-width:80rem; }
+.map-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:var(--sp-md); margin-top:var(--sp-lg); }
+.map-card { display:block; text-decoration:none; padding:var(--sp-md); background:var(--navy-2); border:1px solid var(--hair-c); border-radius:var(--radius); position:relative; overflow:hidden; transition:transform var(--t2) var(--ease), border-color var(--t2) var(--ease), background var(--t2) var(--ease); }
+.map-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--gold); transform:scaleY(0); transform-origin:top; transition:transform var(--t2) var(--ease); }
+.map-card:hover { transform:translateY(-3px); border-color:var(--hair-2); background:var(--navy-3); }
+.map-card:hover::before { transform:scaleY(1); }
+.map-card-num { font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:var(--sp-xs); }
+.map-card-title { font-family:var(--ff-display); font-size:1.4rem; font-weight:600; color:var(--ivory); margin-bottom:var(--sp-xs); line-height:1.15; }
+.map-card-desc { font-size:var(--fs-small); color:var(--ivory-3); line-height:1.6; }
+
+/* ════════════════════════════════════════════════════════════════
+   BOOK HEADERS
+   ════════════════════════════════════════════════════════════════ */
+.book-header { padding:var(--sp-2xl) clamp(1.8rem,7vw,7rem) var(--sp-xl); border-bottom:1px solid var(--hair); position:relative; max-width:80rem; }
+.book-header::after { content:''; position:absolute; left:clamp(1.8rem,7vw,7rem); bottom:-1px; width:5rem; height:2px; background:var(--gold); }
+.book-tag { font-family:var(--ff-mono); font-size:var(--fs-micro); letter-spacing:.26em; text-transform:uppercase; color:var(--gold-lit); margin-bottom:var(--sp-md); }
+.book-title { font-family:var(--ff-display); font-weight:300; font-size:var(--fs-h1); line-height:var(--lh-heading); letter-spacing:-.01em; color:var(--ivory); max-width:18ch; margin-bottom:var(--sp-lg); text-wrap:balance; }
+.book-title em { font-style:italic; font-weight:400; color:var(--blue-lit); }
+.book-epigraph { border-left:1px solid var(--teal); padding:.3rem 0 .3rem var(--sp-md); max-width:50ch; }
+.book-epigraph p { font-family:var(--ff-display); font-style:italic; font-size:1.32rem; color:var(--ivory-2); line-height:1.5; margin-bottom:var(--sp-xs); }
+.book-epigraph cite { font-family:var(--ff-mono); font-size:var(--fs-micro); color:var(--ivory-3); font-style:normal; letter-spacing:.05em; }
+
+/* ════════════════════════════════════════════════════════════════
+   SECTIONS + PROSE
+   ════════════════════════════════════════════════════════════════ */
+.section { padding:var(--sp-xl) clamp(1.8rem,7vw,7rem); border-bottom:1px solid var(--hair-c); max-width:58rem; }
+.section-eyebrow { font-family:var(--ff-mono); font-size:var(--fs-micro); letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin-bottom:var(--sp-sm); display:flex; align-items:center; gap:.7rem; }
+.section-eyebrow::after { content:''; flex:1; height:1px; background:var(--hair); max-width:3.5rem; }
+h2.section-title { font-family:var(--ff-display); font-weight:400; font-size:var(--fs-h2); line-height:var(--lh-heading); letter-spacing:-.005em; color:var(--ivory); margin-bottom:var(--sp-md); max-width:26ch; text-wrap:balance; }
+h2.section-title em { font-style:italic; font-weight:400; color:var(--blue-lit); }
+.prose { max-width:var(--measure); }
+.prose p { margin-bottom:var(--sp-md); color:var(--ivory-2); hyphens:auto; -webkit-hyphens:auto; }
+.prose p:last-child { margin-bottom:0; }
+.prose em { color:var(--ivory); font-style:italic; }
+.prose strong { color:var(--ivory); font-weight:600; }
+.section:first-of-type .prose > p:first-of-type::first-letter,
+.book-drop .prose > p:first-of-type::first-letter { font-family:var(--ff-display); font-weight:500; float:left; font-size:4.4rem; line-height:.78; padding:.36rem .5rem 0 0; color:var(--gold); }
+.prose a { color:var(--teal-lit); text-decoration:none; border-bottom:1px solid var(--teal-deep); transition:color var(--t1) var(--ease), border-color var(--t1) var(--ease); }
+.prose a:hover { color:var(--teal); border-bottom-color:var(--teal); }
+.fn-ref { font-family:var(--ff-mono); font-size:.66rem; color:var(--gold); vertical-align:super; text-decoration:none; border:none; margin-left:1px; transition:color var(--t1) var(--ease); }
+.fn-ref:hover { color:var(--gold-lit); }
+
+/* ════════════════════════════════════════════════════════════════
+   PROPOSITION BLOCKS (defbox) — label in normal flow (no collisions)
+   ════════════════════════════════════════════════════════════════ */
+.defbox {
+  margin:var(--sp-xl) 0; max-width:var(--measure);
+  padding:var(--sp-md) var(--sp-md) var(--sp-md) var(--sp-lg);
+  border-left:2px solid var(--gold);
+  background:linear-gradient(90deg, var(--navy-2) 0%, transparent 94%);
+  border-radius:0 var(--radius) var(--radius) 0;
+}
+.defbox::before {
+  content:attr(data-label); display:block;
+  font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.22em;
+  text-transform:uppercase; color:var(--gold-lit); margin-bottom:var(--sp-sm);
+}
+.defbox:not([data-label])::before { content:'Thesis'; }
+.defbox p { color:var(--ivory-2); line-height:1.72; margin-bottom:var(--sp-sm); }
+.defbox p:last-child { margin-bottom:0; }
+.defbox p:first-of-type { font-family:var(--ff-display); font-size:1.3rem; font-style:italic; color:var(--ivory); line-height:1.5; }
+.defbox strong { color:var(--ivory); font-weight:600; font-style:normal; }
+#glossary .defbox { background:var(--navy-2); border-left:2px solid var(--blue-deep); }
+
+/* ════════════════════════════════════════════════════════════════
+   TABLES
+   ════════════════════════════════════════════════════════════════ */
+table { border-collapse:collapse; width:100%; max-width:var(--measure-wide); margin:var(--sp-xl) 0; font-size:var(--fs-small); }
+caption { caption-side:top; text-align:left; font-family:var(--ff-mono); font-size:var(--fs-nano); color:var(--gold); letter-spacing:.18em; text-transform:uppercase; margin-bottom:var(--sp-sm); padding-bottom:var(--sp-xs); border-bottom:1px solid var(--hair-2); }
+thead tr { border-bottom:1px solid var(--gold-deep); }
+thead th { font-family:var(--ff-mono); font-size:var(--fs-nano); letter-spacing:.1em; text-transform:uppercase; color:var(--ivory-3); font-weight:400; padding:var(--sp-sm) var(--sp-sm) var(--sp-sm) 0; text-align:left; vertical-align:bottom; }
+tbody tr { border-bottom:1px solid var(--hair-c); transition:background var(--t1) var(--ease); }
+tbody tr:hover { background:var(--navy-2); }
+tbody tr:last-child { border-bottom:none; }
+tbody td { padding:var(--sp-sm) var(--sp-sm) var(--sp-sm) 0; color:var(--ivory-2); line-height:1.55; vertical-align:top; }
+tbody td:first-child { color:var(--blue-lit); font-family:var(--ff-display); font-size:1.1rem; font-weight:500; padding-right:var(--sp-md); }
+
+/* ════════════════════════════════════════════════════════════════
+   FOOTNOTES · BIBLIOGRAPHY · GLOSSARY
+   ════════════════════════════════════════════════════════════════ */
+#footnotes,#bibliography,#glossary { padding:var(--sp-2xl) clamp(1.8rem,7vw,7rem); max-width:74rem; }
+#footnotes { background:var(--navy); border-top:1px solid var(--hair); }
+.fn-block { display:grid; grid-template-columns:2.8rem 1fr; gap:var(--sp-sm); margin-bottom:var(--sp-md); max-width:var(--measure); }
+.fn-block:target { background:var(--navy-3); border-radius:var(--radius); outline:1px solid var(--gold); }
+.fn-num { font-family:var(--ff-mono); font-size:var(--fs-micro); color:var(--gold); padding-top:.2rem; }
+.fn-text { font-family:var(--ff-body); font-size:var(--fs-small); color:var(--ivory-3); line-height:1.66; }
+.fn-text em { color:var(--ivory-2); font-style:italic; }
+.bib-entry { font-family:var(--ff-body); font-size:var(--fs-small); color:var(--ivory-3); line-height:1.66; margin-bottom:var(--sp-sm); max-width:var(--measure); padding-left:2rem; text-indent:-2rem; }
+.bib-entry em { color:var(--ivory-2); font-style:italic; }
+.sub-title { font-family:var(--ff-mono); font-size:var(--fs-micro); color:var(--gold); letter-spacing:.16em; text-transform:uppercase; margin:var(--sp-xl) 0 var(--sp-md); padding-bottom:var(--sp-xs); border-bottom:1px solid var(--hair-2); max-width:var(--measure); }
+
+mark.search-highlight { background:var(--blue-glow); color:var(--blue-lit); border-radius:2px; padding:0 1px; scroll-margin-top:5rem; }
+mark.search-highlight.active { background:var(--gold); color:#1a140a; outline:2px solid var(--gold-lit); }
+
+#back-top { position:fixed; bottom:var(--sp-md); right:var(--sp-md); z-index:210; width:40px; height:40px; border-radius:50%; background:var(--navy-2); border:1px solid var(--hair-2); color:var(--gold-lit); display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; pointer-events:none; text-decoration:none; font-size:1rem; transition:opacity var(--t2) var(--ease), color var(--t1) var(--ease), border-color var(--t1) var(--ease), transform var(--t1) var(--ease); }
+#back-top.visible { opacity:1; pointer-events:auto; }
+#back-top:hover { color:var(--gold-bright); border-color:var(--gold); transform:translateY(-2px); }
+
+/* legacy masthead (unused now) hidden */
+#masthead { display:none !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width:760px){
+  body { grid-template-columns:1fr; }
+  #rail { position:fixed; top:0; left:0; bottom:0; height:100vh; width:min(320px,86vw); transform:translateX(-102%); z-index:250; box-shadow:34px 0 90px rgba(0,0,0,.55); }
+  #rail.open { transform:translateX(0); }
+  #rail-toggle { display:inline-flex; }
+  #main { grid-column:1; padding-top:4rem; }
+  #cover { min-height:calc(100% - 4rem); }
+  #theme-btn { bottom:auto; top:1rem; left:auto; right:4.5rem; }
+  #back-top { right:1rem; }
+  .map-grid { grid-template-columns:1fr; }
+  table { font-size:.8rem; }
+  tbody td:first-child { white-space:normal; }
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ transition:none !important; animation:none !important; } }
+@media print {
+  #rail,#rail-toggle,#scrim,#palette,#back-top,#hit-cycler,#theme-btn { display:none !important; }
+  #main { margin-left:0; padding-top:0; }
+  body { background:#fff; color:#000; } .prose p,.fn-text,.bib-entry { color:#000; }
+}
 </style>
+
+
+
+
 </head>
 <body>
 
-<!-- NAV TOGGLE (mobile) -->
-<button id="nav-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰ Nav</button>
+<!-- ══════════ MOBILE RAIL TOGGLE ══════════ -->
+<button id="rail-toggle" onclick="toggleRail()" aria-label="Open contents">☰ Contents</button>
+<div id="scrim" onclick="closeRail()"></div>
 
-<!-- PROGRESS -->
-<div id="progress-bar"><div id="progress-fill"></div></div>
-
-<!-- SIDEBAR -->
-<nav id="sidebar" aria-label="Document navigation">
-  <div class="sidebar-title">The Sovereign Servant</div>
-
-  <div>
-    <input type="text" id="search-box" placeholder="Search the text…" oninput="doSearch(this.value)" aria-label="Search document">
-    <div id="search-results"></div>
+<!-- ══════════ PERSISTENT CHAPTER SIDE-RAIL ══════════ -->
+<nav id="rail" aria-label="Chapter navigation">
+  <div class="rail-head">
+    <button class="rail-mark" onclick="scrollToTop()" aria-label="To cover">
+      <span class="rk">A Critical File</span>
+      <span class="rt">The <em>Sovereign</em><br>Servant</span>
+    </button>
+    <div class="rail-search" onclick="openPalette()" role="button" tabindex="0" aria-label="Search and jump" onkeydown="if(event.key==='Enter')openPalette()">
+      <span class="rs-ico">⌕</span>
+      <span class="rs-txt">Search the text…</span>
+      <kbd>⌘K</kbd>
+    </div>
   </div>
-
-  <div class="nav-book">
-    <a href="#cover">Cover &amp; Abstract</a>
-    <a href="#readers-map">Reader's Map</a>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book I</span>
-    <a href="#book1">The Parable and Its Shadow</a>
-    <ul class="nav-section-list">
-      <li><a href="#s1-1">The Story Greenleaf Told</a></li>
-      <li><a href="#s1-2">Leo and the Concealed Sovereign</a></li>
-      <li><a href="#s1-3">The Test That Was Dropped</a></li>
-      <li><a href="#s1-4">The Founding Irony</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book II</span>
-    <a href="#book2">The Credential and the Capture</a>
-    <ul class="nav-section-list">
-      <li><a href="#s2-1">Larry Spears and the Ten Attributes</a></li>
-      <li><a href="#s2-1b">The Ten Attributes — A Critical Anatomy</a></li>
-      <li><a href="#s2-1c">Milgram's Thirty-Seven — The Architecture of Compliance</a></li>
-      <li><a href="#s2-1d">Spears Against Bass — Transformational Comparison</a></li>
-      <li><a href="#s2-2">The 360-Degree Servant</a></li>
-      <li><a href="#s2-3">Selflessness Harnessed to Extraction</a></li>
-      <li><a href="#s2-4">Patterns of Capture</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book III</span>
-    <a href="#book3">Power Is Not a Thing</a>
-    <ul class="nav-section-list">
-      <li><a href="#s3-1">Foucault: Power as Relation</a></li>
-      <li><a href="#s3-2">Bourdieu: Symbolic Violence</a></li>
-      <li><a href="#s3-3">Scott: Legibility and Infrapolitics</a></li>
-      <li><a href="#s3-4">Freeman: The Tyranny of Structurelessness</a></li>
-      <li><a href="#s3-5">Keltner and Galinsky: The Neurological Toll</a></li>
-      <li><a href="#s3-6">Bion and Mindell: The Psychodynamics of Authority</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book I · B</span>
-    <a href="#book1b">The Same Move, Every Time</a>
-    <ul class="nav-section-list">
-      <li><a href="#s1b-1">Enache's Observation</a></li>
-      <li><a href="#s1b-2">Trait to Situational — Pre-History</a></li>
-      <li><a href="#s1b-3">Transformational Leadership</a></li>
-      <li><a href="#s1b-4">Authentic, Distributed, Regenerative</a></li>
-      <li><a href="#s1b-5">Servant Leadership as Paradigm Case</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book III · C</span>
-    <a href="#book3c">The Power Left Untouched</a>
-    <ul class="nav-section-list">
-      <li><a href="#s3-12">bell hooks — Politic of Domination</a></li>
-      <li><a href="#s3-13">Hartmann — Institutional Racism</a></li>
-      <li><a href="#s3-14">Intersectionality and Leadership</a></li>
-    </ul>
-  </div>
-    <a href="#book4">The Bureaucratic Theorem</a>
-    <ul class="nav-section-list">
-      <li><a href="#s4-1">The Utopia of Rules</a></li>
-      <li><a href="#s4-2">Debt and the Moral Economy of Obligation</a></li>
-      <li><a href="#s4-3">The Dawn of Everything</a></li>
-      <li><a href="#s4-4">Power and Stupidity</a></li>
-      <li><a href="#s4-5">Bullshit Jobs and the Servant's Labour</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book V</span>
-    <a href="#book5">The Anarchist Alternative</a>
-    <ul class="nav-section-list">
-      <li><a href="#s5-1">Proudhon, Bakunin, Kropotkin</a></li>
-      <li><a href="#s5-2">Mutual Aid as Ontological Claim</a></li>
-      <li><a href="#s5-3">Rocker and Anarcho-Syndicalism</a></li>
-      <li><a href="#s5-4">Prefigurative Politics</a></li>
-      <li><a href="#s5-5">The Anarchist Anthropology</a></li>
-      <li><a href="#s5-6">Freeman's Correction</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book VI</span>
-    <a href="#book6">Everything Flows</a>
-    <ul class="nav-section-list">
-      <li><a href="#s6-1">The Metaphysics of Becoming</a></li>
-      <li><a href="#s6-2">The Rhizomic Model</a></li>
-      <li><a href="#s6-3">Organisation as Arrest</a></li>
-      <li><a href="#s6-4">Servant Leadership as Stabilisation</a></li>
-      <li><a href="#s6-5">Microscopic Change and the Hidden Transcript</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <span class="nav-book-label">Book VII</span>
-    <a href="#book7">Architecture of Release</a>
-    <ul class="nav-section-list">
-      <li><a href="#s7-1">Humility Is Not Enough</a></li>
-      <li><a href="#s7-2">The Structural Preconditions</a></li>
-      <li><a href="#s7-3">Arendtian Power and the Between</a></li>
-      <li><a href="#s7-4">What Would It Actually Require?</a></li>
-      <li><a href="#s7-5">The Garden and the Wilderness</a></li>
-    </ul>
-  </div>
-
-  <div class="nav-book">
-    <a href="#footnotes">Footnotes</a>
-    <a href="#glossary">Glossary</a>
-    <a href="#bibliography">Bibliography</a>
+  <div class="rail-prog"><i id="rail-prog-fill"></i></div>
+  <div class="rail-scroll">
+    <div class="rail-book"><a href="#cover"><span class="bn">00</span> Cover &amp; Abstract</a></div>
+    <div class="rail-book">
+      <a href="#book1"><span class="bn">I</span> The Parable and <em>Its Shadow</em></a>
+      <ul class="rail-list">
+        <li><a href="#s1-1">The Story Greenleaf Told</a></li>
+        <li><a href="#s1-2">Leo and the Concealed Sovereign</a></li>
+        <li><a href="#s1-3">The Test That Was Dropped</a></li>
+        <li><a href="#s1-4">The Founding Irony</a></li>
+        <li><a href="#s1-5">Hesse, the Dao, and Concealed Authority</a></li>
+        <li><a href="#s1-6">The AT&amp;T Laboratory</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book1b"><span class="bn">I·B</span> The Same Move, <em>Every Time</em></a>
+      <ul class="rail-list">
+        <li><a href="#s1b-1">Enache's Observation</a></li>
+        <li><a href="#s1b-2">Trait to Situational</a></li>
+        <li><a href="#s1b-3">Transformational Leadership</a></li>
+        <li><a href="#s1b-4">Authentic, Distributed, Regenerative</a></li>
+        <li><a href="#s1b-5">Servant Leadership as Paradigm Case</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book2"><span class="bn">II</span> The Credential and <em>the Capture</em></a>
+      <ul class="rail-list">
+        <li><a href="#s2-1">Larry Spears and the Ten Attributes</a></li>
+        <li><a href="#s2-1b">The Ten Attributes — A Critical Anatomy</a></li>
+        <li><a href="#s2-1c">Milgram's Thirty-Seven</a></li>
+        <li><a href="#s2-1d">Spears Against Bass</a></li>
+        <li><a href="#s2-2">The 360-Degree Servant</a></li>
+        <li><a href="#s2-3">Selflessness Harnessed to Extraction</a></li>
+        <li><a href="#s2-4">Patterns of Capture</a></li>
+        <li><a href="#s2-5">The Management Development Industry</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book3"><span class="bn">III</span> Power Is <em>Not a Thing</em></a>
+      <ul class="rail-list">
+        <li><a href="#s3-1">Foucault: Power as Relation</a></li>
+        <li><a href="#s3-2">Bourdieu: Symbolic Violence</a></li>
+        <li><a href="#s3-3">Scott: Legibility</a></li>
+        <li><a href="#s3-4">Freeman: Tyranny of Structurelessness</a></li>
+        <li><a href="#s3-5">Keltner and Galinsky</a></li>
+        <li><a href="#s3-6">Bion and Mindell</a></li>
+        <li><a href="#s3-7">The Discourse of Care</a></li>
+        <li><a href="#s3-8">Bourdieu's Field</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book3b"><span class="bn">III·B</span> Power, Authority, <em>the Space Between</em></a>
+      <ul class="rail-list">
+        <li><a href="#s3-9">Arendt's Distinction</a></li>
+        <li><a href="#s3-10">The Hidden Transcript</a></li>
+        <li><a href="#s3-11">The Relational Turn</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book3c"><span class="bn">III·C</span> The Power <em>Left Untouched</em></a>
+      <ul class="rail-list">
+        <li><a href="#s3-12">bell hooks — Politic of Domination</a></li>
+        <li><a href="#s3-13">Hartmann — Institutional Racism</a></li>
+        <li><a href="#s3-14">The Intersectional Leader</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book4"><span class="bn">IV</span> The <em>Bureaucratic</em> Theorem</a>
+      <ul class="rail-list">
+        <li><a href="#s4-1">The Utopia of Rules</a></li>
+        <li><a href="#s4-2">Debt and Obligation</a></li>
+        <li><a href="#s4-3">The Dawn of Everything</a></li>
+        <li><a href="#s4-4">Power and Stupidity</a></li>
+        <li><a href="#s4-5">Bullshit Jobs</a></li>
+        <li><a href="#s4-6">Graeber's Theory of Value</a></li>
+        <li><a href="#s4-7">The Violence Beneath the Form</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book5"><span class="bn">V</span> The <em>Anarchist</em> Alternative</a>
+      <ul class="rail-list">
+        <li><a href="#s5-1">Proudhon, Bakunin, Kropotkin</a></li>
+        <li><a href="#s5-2">Mutual Aid as Ontological Claim</a></li>
+        <li><a href="#s5-3">Rocker and Anarcho-Syndicalism</a></li>
+        <li><a href="#s5-4">Prefigurative Politics</a></li>
+        <li><a href="#s5-5">The Anarchist Anthropology</a></li>
+        <li><a href="#s5-6">Freeman's Correction</a></li>
+        <li><a href="#s5-7">The Spanish CNT</a></li>
+        <li><a href="#s5-8">Chomsky's Anarchism</a></li>
+        <li><a href="#s5-9">The Worker Cooperative Tradition</a></li>
+        <li><a href="#s5-9b">The IWW</a></li>
+        <li><a href="#s5-10">Occupy Wall Street</a></li>
+        <li><a href="#s5-11">The Solidarity Economy</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book6"><span class="bn">VI</span> <em>Everything</em> Flows</a>
+      <ul class="rail-list">
+        <li><a href="#s6-1">The Metaphysics of Becoming</a></li>
+        <li><a href="#s6-2">The Rhizomic Model</a></li>
+        <li><a href="#s6-3">Organisation as Arrest</a></li>
+        <li><a href="#s6-4">Servant Leadership as Stabilisation</a></li>
+        <li><a href="#s6-5">Microscopic Change</a></li>
+        <li><a href="#s6-6">Prigogine and the Bifurcation Point</a></li>
+        <li><a href="#s6-7">Whitehead's Concrescence</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#book7"><span class="bn">VII</span> Architecture of <em>Release</em></a>
+      <ul class="rail-list">
+        <li><a href="#s7-1">Humility Is Not Enough</a></li>
+        <li><a href="#s7-2">The Structural Preconditions</a></li>
+        <li><a href="#s7-3">Arendtian Power and the Between</a></li>
+        <li><a href="#s7-4">What Would It Actually Require?</a></li>
+        <li><a href="#s7-5">The Garden and the Wilderness</a></li>
+      </ul>
+    </div>
+    <div class="rail-book">
+      <a href="#s-ethics-1"><span class="bn">∴</span> Synthesis — <em>Ethics of Architecture</em></a>
+      <ul class="rail-list">
+        <li><a href="#s-ethics-1">Structural Conservatism</a></li>
+        <li><a href="#s-ethics-2">Natality and Beginning</a></li>
+        <li><a href="#s-ethics-3">The Moral Economy of Obligation</a></li>
+        <li><a href="#s-ethics-4">The Specific Honesty Required</a></li>
+        <li><a href="#s-ethics-5">The Imagination of Alternatives</a></li>
+        <li><a href="#s-ethics-6">A Note on Method</a></li>
+      </ul>
+    </div>
+    <div class="rail-meta">
+      <a href="#glossary">Glossary</a>
+      <a href="#footnotes">Footnotes</a>
+      <a href="#bibliography">Bibliography</a>
+    </div>
   </div>
 </nav>
 
-<!-- MAIN -->
+<!-- ══════════ THEME TOGGLE ══════════ -->
+<button id="theme-btn" onclick="toggleTheme()" aria-label="Toggle reading mode" title="Toggle reading mode">
+  <svg class="mh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg>
+</button>
+
+<!-- ══════════ COMMAND PALETTE ══════════ -->
+<div id="palette" role="dialog" aria-label="Command palette" aria-modal="true">
+  <div class="pal-box" onclick="event.stopPropagation()">
+    <div class="pal-input-row">
+      <span class="pal-mag">⌕</span>
+      <input id="pal-input" type="text" placeholder="Jump to a section or search the full text…" autocomplete="off" spellcheck="false" aria-label="Search">
+      <span class="pal-hint">↑↓ · ↵ · esc</span>
+    </div>
+    <div class="pal-results" id="pal-results"></div>
+  </div>
+</div>
+
+<!-- ══════════ IN-TEXT HIT CYCLER ══════════ -->
+<div id="hit-cycler" aria-live="polite">
+  <span class="hc-label" id="hc-label">0 of 0</span>
+  <button onclick="cycleHit(-1)" aria-label="Previous match">‹</button>
+  <button onclick="cycleHit(1)" aria-label="Next match">›</button>
+  <button class="hc-close" onclick="clearSearch()" aria-label="Clear search">✕</button>
+</div>
+
 <div id="main">
 
 <!-- ============================================================
      COVER
 ============================================================ -->
 <section id="cover">
-  <div class="cover-rule" aria-hidden="true"></div>
+  <div class="cover-spine" aria-hidden="true"></div>
+  <div class="cover-kicker">A Critical Study in Leadership, Power &amp; Anarchist Thought</div>
 
-  <div class="cover-eyebrow">A Critical Study in Leadership, Power, and Anarchist Thought</div>
+  <h1 class="cover-title">The <em>Sovereign</em><br>Servant</h1>
 
-  <h1 class="cover-title">The<br><em>Sovereign</em><br>Servant</h1>
-
-  <p class="cover-subtitle">Power, Pretence, and the Architecture of Obedience — from Greenleaf to Graeber, from the Rhizome to the General Strike</p>
+  <p class="cover-subtitle">Power, pretence, and the architecture of obedience — from Greenleaf to Graeber, from the rhizome to the general strike.</p>
 
   <div class="cover-meta">
-    <div class="cover-meta-line">Series: <strong>Principia Humanitatis</strong></div>
-    <div class="cover-meta-line">Domain: <strong>Critical Leadership Studies · Anarchist Theory · Process Philosophy · Political Sociology</strong></div>
-    <div class="cover-meta-line">Primary Sources: <strong>Greenleaf · Graeber · Foucault · Bourdieu · Scott · Freeman · Chia &amp; Tsoukas · Kropotkin · Rocker · Bakunin</strong></div>
+    <div class="cover-meta-line"><span class="ml-key">Series</span><strong>Principia Humanitatis</strong></div>
+    <div class="cover-meta-line"><span class="ml-key">Domain</span><strong>Critical Leadership Studies · Anarchist Theory · Process Philosophy · Political Sociology</strong></div>
+    <div class="cover-meta-line"><span class="ml-key">Primary Sources</span><strong>Greenleaf · Graeber · Foucault · Bourdieu · Scott · Freeman · Milgram · Chia &amp; Tsoukas · Kropotkin · Rocker · Bakunin</strong></div>
   </div>
 
   <div class="cover-abstract">
-    <p>Robert Greenleaf coined servant leadership in 1970, drawn from Hermann Hesse's <em>The Journey to the East</em>, a parable in which Leo — humble servant, sustainer of spirit — is revealed to have been the head of the Order all along. This essay takes that founding irony with absolute seriousness: the archetype Greenleaf reached for to illustrate service is, at bottom, a story about concealed sovereignty. What follows is a sustained critical investigation of what servant leadership actually does with power — not what it claims to do — using the theoretical resources of Foucauldian relational power, Bourdieu's symbolic violence, James C. Scott's legibility and infrapolitics, Jo Freeman's tyranny of structurelessness, Dacher Keltner's power paradox, David Graeber's anarchist anthropology and bureaucratic theorem, the anarcho-syndicalist tradition from Bakunin through Rocker, prefigurative politics, and the process metaphysics of Chia and Tsoukas. The argument is that servant leadership performs the redistribution of power while reproducing its architecture — that humility is an internal correction to an internal distortion, not a structural intervention — and that any genuine release of power requires what Arendt called power in the Aristotelian sense: the capacity for collective action in concert, held between people, not stored by any one of them. The servant who is secretly the sovereign is not an aberration of servant leadership. He is its most honest expression.</p>
+    <p>Robert Greenleaf coined servant leadership in 1970, drawn from Hermann Hesse's <em>The Journey to the East</em> — a parable in which Leo, humble servant and sustainer of spirit, is revealed to have been the head of the Order all along. This study takes that founding irony with absolute seriousness: the archetype Greenleaf reached for to illustrate service is, at bottom, a story about concealed sovereignty. What follows uses Foucauldian relational power, Bourdieu's symbolic violence, Scott's legibility and infrapolitics, Freeman's tyranny of structurelessness, Milgram's architecture of compliance, Keltner's power paradox, Graeber's bureaucratic theorem, the anarcho-syndicalist tradition, and the process metaphysics of Chia and Tsoukas to argue a single thesis: servant leadership performs the redistribution of power while reproducing its architecture. The servant who is secretly the sovereign is not an aberration. He is its most honest expression.</p>
   </div>
 
-  <a href="#readers-map" class="cover-toc-prompt">Reader's Map</a>
+  <a href="#book1" class="cover-cta" onclick="event.preventDefault();scrollToId('book1')">Begin reading <span aria-hidden="true">→</span></a>
 </section>
 
 <!-- ============================================================
@@ -1300,9 +804,6 @@
     <p>The neoliberal transformation of the labour market from the 1980s onward — the erosion of union power, the individualisation of employment relations, the casualisation of work, the proliferation of zero-hours contracts and gig economy arrangements — has created a context in which servant leadership discourse has simultaneously proliferated and become more insufficient. As the structural conditions that protected workers have been weakened, the demand for better-quality leadership has intensified, producing the paradox of an increasingly sophisticated servant leadership industry operating in conditions of increasingly precarious employment. The psychological quality of individual managers has been asked to substitute for structural protection that the system no longer provides — and this substitution is, in the end, both intellectually dishonest and practically inadequate.</p>
   </div>
 </div>
-
-</article>
-
 
 </article>
 
@@ -1621,6 +1122,7 @@
   </div>
 </div>
 
+
 <div class="section" id="s2-2">
   <div class="section-eyebrow">II.ii</div>
   <h2 class="section-title">The 360-Degree Servant</h2>
@@ -1633,7 +1135,7 @@
 
     <p>The 360-degree servant leadership assessment, in this reading, is an extraordinarily refined instrument for managing the symptoms of power concentration while leaving the concentration itself intact. It creates a feedback loop that improves the quality of the hierarchical relationship — makes it more relational, more attentive, more emotionally intelligent — without challenging the hierarchy's existence or its structural location of authority. It is, in the precise Foucauldian sense, a technology of power that operates through the production of truths about the self: the leader learns what kind of servant-leader she is, undergoes practices of self-transformation in the direction of the servant ideal, and becomes, through this process, a more sophisticated vehicle for the reproduction of existing power relations.</p>
 
-    <div class="defbox data-label="Key Distinction">
+    <div class="defbox" data-label="Key Distinction">
       <p><strong>Structural power redistribution</strong> means the actual, durable, legally or procedurally anchored transfer of decision rights — over strategy, over resources, over people — from those who currently hold them to those who currently do not. It changes who can do what, independently of the psychology of any individual leader.</p>
       <p><strong>Affective power improvement</strong> means changes in how existing power relationships feel to the people within them — more respectful, more attentive, more caring, more relational. It changes the quality of the hierarchical experience without changing the hierarchy's structure.</p>
       <p>The servant leadership industry has consistently delivered the second while claiming to deliver the first. This conflation is not innocent — it is the mechanism of institutional capture.</p>
@@ -1899,8 +1401,6 @@
 
     <p>There is a further dimension of Bourdieu's analysis that the servant leadership literature rarely engages: the concept of misrecognition (<em>méconnaissance</em>). Symbolic violence, Bourdieu argues, is effective precisely because it misrecognises itself — it presents itself as something other than what it is, and both the dominant and the dominated participate in this misrecognition. The servant leader who genuinely believes she is giving power away, genuinely believes that her care dissolves the hierarchy, genuinely experiences her leadership as service rather than authority — this servant leader is participating in a misrecognition that is structurally produced by the field, not individually constructed. She is not lying; she is experiencing the field's doxa from within, seeing the organisational world through categories that the field has produced and that naturalise its power arrangements. The critical task — the task of reflexive sociology, in Bourdieu's terms — is not to accuse the servant leader of bad faith but to expose the structural conditions that produce the misrecognition, making it visible as misrecognition and thereby creating the possibility of seeing the field differently.</p>
   </div>
-</div>
-
 </div>
 
 </article>
@@ -2965,7 +2465,7 @@
     <div class="fn-text">Larry C. Spears, ed., <em>Reflections on Leadership: How Robert K. Greenleaf's Theory of Servant-Leadership Influenced Today's Top Management Thinkers</em> (New York: Wiley, 1995). Spears's original formulation of the ten characteristics appears in this volume and has been reprinted extensively. See also Spears, L. C. (2010). Character and servant leadership: Ten characteristics of effective, caring leaders. <em>The Journal of Virtues &amp; Leadership</em>, 1(1), 25–30.</div>
   </div>
 
-  <div class="fn-block" id="fn-m1">
+<div class="fn-block" id="fn-m1">
     <div class="fn-num">M1.</div>
     <div class="fn-text">Stanley Milgram, "Behavioral Study of Obedience," <em>Journal of Abnormal and Social Psychology</em> 67 (1963), 371–378. The full experimental protocol is described here. The study was conducted at Yale University between July 1961 and May 1962. The shock generator displayed thirty switches from 15 volts ("Slight Shock") to 450 volts ("XXX"), with the label "Danger: Severe Shock" appearing at 375–420 volts. Participants were paid $4.50 regardless of the outcome. The full programme is reported in Milgram, <em>Obedience to Authority: An Experimental View</em> (New York: Harper &amp; Row, 1974). The initial pilot studies used Yale undergraduates; the published studies used 40 men drawn from the New Haven community by newspaper advertisement, aged 20–50, from diverse occupational backgrounds.</div>
   </div>
@@ -3169,7 +2669,7 @@
   <p class="bib-entry">Spears, Larry C., ed. <em>Reflections on Leadership: How Robert K. Greenleaf's Theory of Servant-Leadership Influenced Today's Top Management Thinkers.</em> New York: Wiley, 1995.</p>
   <p class="bib-entry">Spears, Larry C. "Character and servant leadership: Ten characteristics of effective, caring leaders." <em>The Journal of Virtues &amp; Leadership</em> 1.1 (2010): 25–30.</p>
 
-  <h3 class="sub-title" style="font-size: var(--fs-h4); color: var(--copper); font-family: var(--ff-mono); letter-spacing: 0.1em; text-transform: uppercase; margin-top: var(--space-lg); margin-bottom: var(--space-md);">Milgram — Obedience and Authority</h3>
+<h3 class="sub-title" style="font-size: var(--fs-h4); color: var(--copper); font-family: var(--ff-mono); letter-spacing: 0.1em; text-transform: uppercase; margin-top: var(--space-lg); margin-bottom: var(--space-md);">Milgram — Obedience and Authority</h3>
 
   <p class="bib-entry">Haslam, Nick, Steve Loughnan, and Gina Perry. "Meta-Milgram: An Empirical Synthesis of the Obedience Experiments." <em>PLOS ONE</em> 9.4 (2014): e93927.</p>
   <p class="bib-entry">Hollander, Matthew. "The Repertoire of Resistance: Non-Compliance with Directives in Milgram's 'Obedience' Experiments." <em>British Journal of Social Psychology</em> 54.3 (2015): 425–444.</p>
@@ -3187,6 +2687,8 @@
   <p class="bib-entry">Burger, Jerry M. "Replicating Milgram: Would People Still Obey Today?" <em>American Psychologist</em> 64.1 (2009): 1–11.</p>
   <p class="bib-entry">Judge, Timothy A., and Ronald F. Piccolo. "Transformational and Transactional Leadership: A Meta-Analytic Test of Their Relative Validity." <em>Journal of Applied Psychology</em> 89.5 (2004): 755–768.</p>
   <p class="bib-entry">Liden, Robert C., Sandy J. Wayne, Hao Zhao, and David Henderson. "Servant Leadership: Development of a Multidimensional Measure and Multi-Level Assessment." <em>Leadership Quarterly</em> 19.2 (2008): 161–177.</p>
+
+  
 
   <h3 class="sub-title" style="font-size: var(--fs-h4); color: var(--copper); font-family: var(--ff-mono); letter-spacing: 0.1em; text-transform: uppercase; margin-top: var(--space-lg); margin-bottom: var(--space-md);">David Graeber</h3>
 
@@ -3282,134 +2784,336 @@
 </div><!-- /main -->
 
 <!-- BACK TO TOP -->
-<a href="#cover" id="back-top" title="Return to top" aria-label="Back to top">↑</a>
+<a href="#" id="back-top" title="Return to top" aria-label="Back to top" onclick="event.preventDefault();scrollToTop()">↑</a>
 
 <!-- ============================================================
      JAVASCRIPT
 ============================================================ -->
 <script>
-// Progress bar
-window.addEventListener('scroll', () => {
-  const el = document.documentElement;
-  const scrollTop = el.scrollTop || document.body.scrollTop;
-  const scrollHeight = el.scrollHeight - el.clientHeight;
-  const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-  document.getElementById('progress-fill').style.width = progress + '%';
+/* ════════════════════════════════════════════════════════════════
+   THE SOVEREIGN SERVANT · JS v3
+   Command palette · full-text search w/ hit-cycling · scroll-spy ·
+   theme toggle (persisted) · keyboard nav · offset scrolling
+   ════════════════════════════════════════════════════════════════ */
+'use strict';
+const $ = s => document.getElementById(s);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 
-  // Back to top
-  const bt = document.getElementById('back-top');
-  bt.classList.toggle('visible', scrollTop > 600);
+/* ── OFFSET SCROLLING ──────────────────────────────────────── */
+const SC = () => document.getElementById('main');   /* the scroll pane */
+function headerOffset(){ return (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--masthead-h'))||0) + 28; }
+function posInPane(el){
+  const sc = SC();
+  return el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
+}
+function scrollToId(id, smooth=true){
+  const el = $(id); if(!el) return;
+  SC().scrollTo({ top: Math.max(0, posInPane(el) - headerOffset()), behavior: smooth ? 'smooth':'auto' });
+}
+function scrollToEl(el, smooth=true){
+  if(!el) return;
+  SC().scrollTo({ top: Math.max(0, posInPane(el) - headerOffset() - 40), behavior: smooth ? 'smooth':'auto' });
+}
+function scrollToTop(){ SC().scrollTo({top:0,behavior:'smooth'}); }
+
+/* intercept all in-page anchor links for offset + smooth */
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]');
+  if(!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if(!id || !$(id)) return;
+  e.preventDefault();
+  closeRail();
+  scrollToId(id);
+  try { history.replaceState(null,'','#'+id); } catch(_) {}
 });
 
-// Sidebar toggle
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
+/* ── PROGRESS + BACK-TOP ───────────────────────────────────── */
+function onScroll(){
+  const sc = SC(); if(!sc) return;
+  const st = sc.scrollTop;
+  const sh = sc.scrollHeight - sc.clientHeight;
+  const pct = sh>0 ? (st/sh)*100 : 0;
+  const f = $('rail-prog-fill'); if(f) f.style.width = pct+'%';
+  const bt = $('back-top'); if(bt) bt.classList.toggle('visible', st>700);
+  saveScroll(st);
+  scheduleSpy();
+}
+window.addEventListener('DOMContentLoaded', ()=>{ const sc=SC(); if(sc) sc.addEventListener('scroll', onScroll, {passive:true}); });
+
+/* ── SCROLL-SPY (active TOC link) ──────────────────────────── */
+let spyRAF=null;
+function scheduleSpy(){ if(spyRAF) return; spyRAF=requestAnimationFrame(()=>{spyRAF=null;updateSpy();}); }
+const spyTargets = [...document.querySelectorAll('[id]')].filter(e=>/^(s|book)/.test(e.id));
+function updateSpy(){
+  const line = headerOffset()+60; let cur='';
+  for(const el of spyTargets){ if(el.getBoundingClientRect().top<=line) cur=el.id; }
+  document.querySelectorAll('#rail a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href')==='#'+cur);
+  });
 }
 
-// Active nav link highlighting
-function updateActiveNav() {
-  const sections = document.querySelectorAll('[id]');
-  const navLinks = document.querySelectorAll('#sidebar a[href^="#"]');
-  let current = '';
+/* ── CONTENTS PANEL ────────────────────────────────────────── */
+function openRail(){ $('rail').classList.add('open'); $('scrim').classList.add('show'); }
+function closeRail(){ $('rail').classList.remove('open'); $('scrim').classList.remove('show'); }
+function toggleRail(){ $('rail').classList.toggle('open'); $('scrim').classList.toggle('show'); }
+function closeAll(){ closeRail(); closePalette(); }
 
-  sections.forEach(section => {
-    const top = section.getBoundingClientRect().top;
-    if (top <= 120) current = section.id;
-  });
-
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href').replace('#','');
-    link.classList.toggle('active', href === current);
-  });
+/* ── THEME ─────────────────────────────────────────────────── */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('ss-theme', t); }catch(e){}
 }
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme')==='paper'?'dark':'paper';
+  applyTheme(cur);
+}
+(function initTheme(){
+  let t='dark';
+  try{ t = localStorage.getItem('ss-theme') || 'dark'; }catch(e){}
+  applyTheme(t);
+})();
 
-window.addEventListener('scroll', updateActiveNav, { passive: true });
+/* ── SCROLL MEMORY ─────────────────────────────────────────── */
+let saveTimer=null;
+function saveScroll(y){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>{ try{localStorage.setItem('ss-scroll',String(y));}catch(e){} },400); }
+(function restoreScroll(){
+  try{
+    const y = parseInt(localStorage.getItem('ss-scroll')||'0',10);
+    if(y>200 && !location.hash){ window.addEventListener('load',()=>setTimeout(()=>{ const sc=SC(); if(sc) sc.scrollTop=y; },80)); }
+  }catch(e){}
+})();
 
-// Search
-function doSearch(query) {
-  const resultsEl = document.getElementById('search-results');
-  if (!query || query.length < 3) {
-    resultsEl.innerHTML = '';
-    clearHighlights();
-    return;
-  }
+/* ── SECTION INDEX (for palette jump) ──────────────────────── */
+const sectionIndex = [...document.querySelectorAll('article > .book-header, .section')].map(sec=>{
+  const host = sec.classList.contains('book-header') ? sec.closest('article') : sec;
+  const id = host ? host.id : sec.id;
+  const titleEl = sec.querySelector('.book-title, .section-title');
+  const tag = sec.querySelector('.book-tag, .section-eyebrow');
+  return id ? {
+    id,
+    title: titleEl ? titleEl.textContent.trim() : id,
+    kind: sec.classList.contains('book-header') ? (tag?tag.textContent.trim():'Book') : 'Section'
+  } : null;
+}).filter(Boolean);
 
-  clearHighlights();
-
-  const main = document.getElementById('main');
-  const textNodes = getTextNodes(main);
-  const regex = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-  let matchCount = 0;
-  const hits = [];
-
-  textNodes.forEach(node => {
-    const text = node.textContent;
-    if (regex.test(text)) {
-      regex.lastIndex = 0;
-      const parent = node.parentElement;
-      if (!parent) return;
-      const section = parent.closest('[id]');
-      const sectionId = section ? section.id : 'main';
-      const sectionTitle = section ? (section.querySelector('h2,h1,h3')?.textContent?.trim() || sectionId) : sectionId;
-      if (!hits.find(h => h.id === sectionId)) {
-        hits.push({ id: sectionId, title: sectionTitle, snippet: text.substring(0, 80) + '…' });
-      }
-      matchCount++;
+/* ── FULL-TEXT NODE HARVEST (cached) ───────────────────────── */
+let textNodes=null;
+function getTextNodes(){
+  if(textNodes) return textNodes;
+  const root = $('main'); textNodes=[];
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode:n=>{
+      if(n.textContent.trim().length<4) return NodeFilter.FILTER_REJECT;
+      const p=n.parentElement;
+      if(!p) return NodeFilter.FILTER_REJECT;
+      if(p.closest('script,style,#cover,.book-tag,#rail')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
     }
   });
+  let n; while((n=walk.nextNode())) textNodes.push(n);
+  return textNodes;
+}
 
-  if (hits.length === 0) {
-    resultsEl.innerHTML = '<div style="padding:0.5rem;color:var(--slate-dim);font-size:0.75rem;">No results</div>';
+/* ── COMMAND PALETTE ───────────────────────────────────────── */
+let palSel=0, palItems=[];
+function openPalette(){
+  closeRail();
+  $('palette').classList.add('open');
+  const inp=$('pal-input'); inp.value=''; inp.focus();
+  renderPalette('');
+}
+function closePalette(){ $('palette').classList.remove('open'); }
+function fuzzy(q,t){ // simple subsequence score
+  q=q.toLowerCase(); t=t.toLowerCase(); let qi=0,score=0,run=0;
+  for(let i=0;i<t.length&&qi<q.length;i++){
+    if(t[i]===q[qi]){ qi++; run++; score+=run; } else run=0;
+  }
+  return qi===q.length ? score : -1;
+}
+function renderPalette(q){
+  const res=$('pal-results'); palItems=[]; palSel=0;
+  q=q.trim();
+  let html='';
+
+  // Section jumps (fuzzy on title)
+  let secs = sectionIndex.map(s=>({...s, score: q? fuzzy(q,s.title):0}))
+    .filter(s=> q? s.score>=0 : true);
+  if(q) secs.sort((a,b)=>b.score-a.score);
+  secs = secs.slice(0, q?6:10);
+  if(secs.length){
+    html += '<div class="pal-group-label">Jump to</div>';
+    secs.forEach(s=>{
+      const idx=palItems.length;
+      palItems.push({type:'jump', id:s.id});
+      html += `<div class="pal-item" data-i="${idx}">
+        <span class="pal-kind">${esc(s.kind).slice(0,8)}</span>
+        <span class="pal-title">${esc(s.title)}</span></div>`;
+    });
+  }
+
+  // Full-text matches
+  if(q.length>=3){
+    const rx=new RegExp(rxEsc(q),'gi');
+    const map=new Map();
+    getTextNodes().forEach(node=>{
+      const text=node.textContent; const m=text.match(rx);
+      if(!m) return;
+      const sec=node.parentElement.closest('[id]'); if(!sec) return;
+      const host = sec.id ? sec : sec.closest('[id]'); const id=host.id;
+      if(!map.has(id)){
+        const tEl=sec.querySelector('.section-title,.book-title')||document.querySelector(`#${CSS.escape(id)} .section-title`);
+        let title=id;
+        const sectionEl=$(id);
+        if(sectionEl){ const t=sectionEl.querySelector('.section-title,.book-title'); if(t) title=t.textContent.trim(); }
+        // snippet
+        rx.lastIndex=0; const mm=rx.exec(text);
+        let snip='';
+        if(mm){ const s=Math.max(0,mm.index-28), e=Math.min(text.length,mm.index+mm[0].length+52);
+          snip=(s>0?'…':'')+esc(text.slice(s,mm.index))+'<mark>'+esc(mm[0])+'</mark>'+esc(text.slice(mm.index+mm[0].length,e))+(e<text.length?'…':''); }
+        map.set(id,{id,title,snip,count:0});
+      }
+      map.get(id).count += m.length;
+    });
+    const hits=[...map.values()].sort((a,b)=>b.count-a.count).slice(0,12);
+    if(hits.length){
+      const total=hits.reduce((s,h)=>s+h.count,0);
+      html += `<div class="pal-group-label">In the text · ${total} match${total>1?'es':''}</div>`;
+      hits.forEach(h=>{
+        const idx=palItems.length;
+        palItems.push({type:'search', id:h.id, q});
+        html += `<div class="pal-item" data-i="${idx}">
+          <span class="pal-kind">text</span>
+          <span><span class="pal-title">${esc(h.title)}</span><span class="pal-snip">${h.snip}</span></span>
+          <span class="pal-count">${h.count}</span></div>`;
+      });
+    }
+  }
+
+  if(!palItems.length){
+    html = `<div class="pal-empty">${q?'No results for “'+esc(q)+'”':'Type to search ' + sectionIndex.length + ' sections and the full text'}</div>`;
+  }
+  res.innerHTML=html;
+  [...res.querySelectorAll('.pal-item')].forEach(el=>{
+    el.addEventListener('click',()=>activatePal(parseInt(el.dataset.i,10)));
+    el.addEventListener('mousemove',()=>setPalSel(parseInt(el.dataset.i,10)));
+  });
+  setPalSel(0);
+}
+function setPalSel(i){
+  palSel=i;
+  const items=[...$('pal-results').querySelectorAll('.pal-item')];
+  items.forEach(el=>el.classList.toggle('sel', parseInt(el.dataset.i,10)===i));
+  const cur=items.find(el=>parseInt(el.dataset.i,10)===i);
+  if(cur) cur.scrollIntoView({block:'nearest'});
+}
+function activatePal(i){
+  const item=palItems[i]; if(!item) return;
+  closePalette(); closeRail();
+  if(item.type==='jump'){ clearSearch(); setTimeout(()=>scrollToId(item.id),40); }
+  else { runSearch(item.q, item.id); }
+}
+
+/* ── IN-TEXT SEARCH + HIT CYCLER ───────────────────────────── */
+let hitEls=[], hitIdx=0;
+function clearHighlights(){
+  document.querySelectorAll('mark.search-highlight').forEach(m=>{
+    const p=m.parentNode; if(!p) return;
+    p.replaceChild(document.createTextNode(m.textContent),m); p.normalize();
+  });
+  textNodes=null; // invalidate cache (DOM changed)
+}
+function clearSearch(){
+  clearHighlights(); hitEls=[]; hitIdx=0;
+  $('hit-cycler').classList.remove('show');
+}
+function runSearch(q, jumpId){
+  clearHighlights();
+  const rx=new RegExp(rxEsc(q),'gi');
+  const targets = jumpId ? [$(jumpId)] : [$('main')];
+  const root = $('main');
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode:n=>{
+      if(!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      const p=n.parentElement;
+      if(!p||p.closest('script,style,#cover,.book-tag,#rail,#palette')) return NodeFilter.FILTER_REJECT;
+      if(jumpId){ const host=$(jumpId); if(host && !host.contains(n)) return NodeFilter.FILTER_REJECT; }
+      return rx.test(n.textContent)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes=[]; let n; while((n=walk.nextNode())) nodes.push(n);
+  nodes.forEach(node=>{
+    const text=node.textContent; rx.lastIndex=0;
+    const frag=document.createDocumentFragment(); let last=0,m;
+    while((m=rx.exec(text))!==null){
+      if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+      const mk=document.createElement('mark'); mk.className='search-highlight'; mk.textContent=m[0];
+      frag.appendChild(mk); last=m.index+m[0].length;
+      if(m.index===rx.lastIndex) rx.lastIndex++;
+    }
+    if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+  textNodes=null;
+  hitEls=[...document.querySelectorAll('mark.search-highlight')];
+  hitIdx=0;
+  if(hitEls.length){ focusHit(0); $('hit-cycler').classList.add('show'); }
+  else { $('hit-cycler').classList.remove('show'); }
+}
+function focusHit(i){
+  if(!hitEls.length) return;
+  hitEls.forEach(h=>h.classList.remove('active'));
+  hitIdx=(i+hitEls.length)%hitEls.length;
+  const el=hitEls[hitIdx]; el.classList.add('active');
+  scrollToEl(el);
+  $('hc-label').innerHTML='<b>'+(hitIdx+1)+'</b> of '+hitEls.length;
+}
+function cycleHit(d){ focusHit(hitIdx+d); }
+
+/* ── KEYBOARD ──────────────────────────────────────────────── */
+document.addEventListener('keydown', e=>{
+  const palOpen=$('palette').classList.contains('open');
+  // ⌘K / Ctrl-K
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); palOpen?closePalette():openPalette(); return; }
+  // / to open palette (when not typing)
+  if(e.key==='/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); openPalette(); return; }
+  if(e.key==='Escape'){ if(palOpen) closePalette(); else { closeRail(); if(hitEls.length) clearSearch(); } return; }
+
+  if(palOpen){
+    if(e.key==='ArrowDown'){ e.preventDefault(); setPalSel(Math.min(palSel+1,palItems.length-1)); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); setPalSel(Math.max(palSel-1,0)); }
+    else if(e.key==='Enter'){ e.preventDefault(); activatePal(palSel); }
     return;
   }
-
-  resultsEl.innerHTML = hits.slice(0, 8).map(h =>
-    `<div class="search-hit" onclick="scrollToSection('${h.id}')">
-      <strong style="color:var(--ivory-dim);font-size:0.8rem;">${escapeHtml(h.title.substring(0, 50))}</strong>
-      <div style="color:var(--slate-dim);font-size:0.72rem;margin-top:2px;">${escapeHtml(h.snippet)}</div>
-    </div>`
-  ).join('');
-}
-
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function getTextNodes(el) {
-  const nodes = [];
-  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-  let node;
-  while ((node = walker.nextNode())) {
-    if (node.textContent.trim().length > 10) nodes.push(node);
+  // hit cycling with Enter/Shift-Enter when search active and not typing
+  if(hitEls.length && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    if(e.key==='Enter'){ e.preventDefault(); cycleHit(e.shiftKey?-1:1); return; }
   }
-  return nodes;
-}
-
-function clearHighlights() {
-  document.querySelectorAll('.search-highlight').forEach(el => {
-    const parent = el.parentNode;
-    parent.replaceChild(document.createTextNode(el.textContent), el);
-    parent.normalize();
-  });
-}
-
-function escapeHtml(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-// Close sidebar on outside click (mobile)
-document.addEventListener('click', e => {
-  const sidebar = document.getElementById('sidebar');
-  const toggle = document.getElementById('nav-toggle');
-  if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !toggle.contains(e.target)) {
-    sidebar.classList.remove('open');
+  // j/k section nav (not typing)
+  if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey){
+    if(e.key==='j'||e.key==='ArrowDown'&&e.altKey){ e.preventDefault(); jumpSection(1); }
+    else if(e.key==='k'||e.key==='ArrowUp'&&e.altKey){ e.preventDefault(); jumpSection(-1); }
   }
 });
+function jumpSection(d){
+  const line=headerOffset()+62; let cur=0;
+  for(let i=0;i<spyTargets.length;i++){ if(spyTargets[i].getBoundingClientRect().top<=line) cur=i; }
+  const next=Math.min(Math.max(cur+d,0),spyTargets.length-1);
+  scrollToId(spyTargets[next].id);
+}
 
-// Initial active nav update
-updateActiveNav();
+/* palette input */
+$('pal-input').addEventListener('input', e=>renderPalette(e.target.value));
+
+/* legacy hooks (old inline handlers may exist) */
+function toggleSidebar(){ toggleRail(); }
+function doSearch(v){ /* superseded by palette */ }
+
+/* ── INIT ──────────────────────────────────────────────────── */
+onScroll(); updateSpy();
 </script>
+
 
 </body>
 </html>
